@@ -167,5 +167,5 @@ x.cameron.x@gmail.com
 Built on Base. New to Coinbase Wallet? A new wallet created through
 [this referral link](https://wallet.coinbase.com/invite/thecam/417S02XX)
 gets 10% off eligible native in-app swap fees. Referral disclosure: Cam
-(repo owner) earns a share of the net swap fees Coinbase collects from
-referred wallets. Coinbase does not endorse this project.
+(repo owner) earns 50% of net swap fees Coinbase collects from referred
+wallets through December 2026 promo (standard 25% after). Coinbase does not endorse this project.

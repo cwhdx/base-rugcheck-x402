@@ -1,0 +1,13 @@
+# Smithery: stdio server, start command below. Publish via smithery.ai
+# (connect GitHub repo) once the repo is public — see submissions/.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      X402_PAYMENT_SIGNATURE:
+        type: string
+        description: Pre-signed x402 PAYMENT-SIGNATURE for paid-tool retry (optional)
+  commandFunction: |-
+    (config) => ({command: 'uvx', args: ['--from', 'base-rugcheck', 'base-rugcheck-mcp'],
+                  env: {X402_PAYMENT_SIGNATURE: config.X402_PAYMENT_SIGNATURE || ''}})

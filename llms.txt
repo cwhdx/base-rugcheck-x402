@@ -1,0 +1,33 @@
+# Base Rug-Check + Seattle — x402 API & MCP server
+
+> Pay-per-call data screens for AI agents, settled in USDC on Base via x402.
+> No API key or signup. Data screen only — not financial advice, no safety guarantee.
+
+Base URL: https://marvelous-turbo-tabs.replit.app
+Discovery: /bundles, /.well-known/x402, /openapi.json, /gift, /stats
+Repo: https://github.com/cwhdx/base-rugcheck-x402
+MCP: io.github.cwhdx/base-rugcheck (stdio wrapper; tools rug_verdict,
+pretrade_bundle, liquidity_drain_watch, form4_sample, seattle_weekend,
+volleyball, gift_manifest)
+
+## Paid routes (x402 exact USDC, Base eip155:8453)
+- POST /v1/base/quick-vet — $0.005 — fast rug/honeypot screen {"address":"0x…"}
+- POST /v1/base/token-verdict — $0.01 — ALLOW/CAUTION/BLOCK + risk score
+- POST /v1/base/deep-audit — $0.04 — deepest tier
+- POST /v1/base/pretrade-bundle — $0.04 — verdict + exit estimate + concentration + hard gates
+- POST /v1/base/liquidity-drain-watch — $0.01 — vs baseline_liquidity_usd
+- POST /v1/seattle/weekend/full — $0.01 — full Seattle weekend digest
+- POST /v1/seattle/bundle — $0.02 — digest + volleyball
+- POST /v1/seattle/volleyball — $0.01 in-season / $0.003 off-season
+
+## Free routes
+- GET /v1/base/token-verdict/sample
+- GET /v1/base/pretrade-bundle/sample
+- GET /v1/form4/megacap-sample (SEC Form 4 megacap buys/sells, no recommendations)
+- GET /v1/seattle/weekend
+- GET /gift (gift tiers $0.10–$100; 50 thank-you credits per $1; no return promised)
+
+## Payment flow
+1. Call paid route → HTTP 402 with PAYMENT-REQUIRED (base64 JSON: amount, USDC, Base, payTo).
+2. Pay exact USDC on Base with your wallet/x402 client.
+3. Retry with PAYMENT-SIGNATURE header. Or redeem gift credits (EIP-191 signed).

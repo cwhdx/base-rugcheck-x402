@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Base token rug/honeypot screening MCP server: local verdict engine (GoPlus + DexScreener) + optional hosted x402 premium tiers.",
+  "description": "Base rug/honeypot verdicts, pre-trade safety and Seattle digest via x402 USDC.",
   "name": "io.github.cwhdx/base-rugcheck",
   "packages": [
     {

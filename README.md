@@ -1,6 +1,9 @@
 <!-- mcp-name: io.github.cwhdx/base-rugcheck -->
 # Base Rug-Check + Seattle — x402 API & MCP server
 
+[![Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402/badges/score.svg)](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
+[Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
+
 Pay-per-call data screens for AI agents, settled in USDC on Base via
 [x402](https://www.x402.org). No API key, no signup: call a paid route,
 get an HTTP 402 challenge, pay the exact amount, retry with

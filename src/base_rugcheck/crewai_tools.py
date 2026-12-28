@@ -1,22 +1,23 @@
-"""CrewAI tools (optional dep: crewai). Same x402 challenge contract as
-the LangChain wrapper: paid calls return the 402 challenge for payment."""
+"""CrewAI tools (optional dep: crewai). Core screening runs the local
+engine in screening.py (free, standalone)."""
 import json
 from .client import Client, PaymentRequired
 from .langchain_tools import _wrap
+from . import screening
 
 def get_tools(client=None):
     from crewai.tools import tool
     c = client or Client()
 
     @tool("rug_verdict")
-    def rug_verdict(address: str, tier: str = "token-verdict") -> str:
-        """Base token rug/honeypot verdict, $0.005-$0.04 x402 USDC. Not financial advice."""
-        return _wrap(c.rug_verdict)(address, tier)
+    def rug_verdict(address: str) -> str:
+        """Base token rug/honeypot verdict computed locally, free. Not financial advice."""
+        return _wrap(screening.local_rug_verdict)(address)
 
     @tool("pretrade_bundle")
     def pretrade_bundle(address: str) -> str:
-        """Pre-trade safety bundle, $0.04 x402 USDC."""
-        return _wrap(c.pretrade_bundle)(address)
+        """Local pre-trade safety check: verdict + gates + exit-impact estimate, free."""
+        return _wrap(screening.local_pretrade_check)(address)
 
     @tool("form4_sample")
     def form4_sample() -> str:

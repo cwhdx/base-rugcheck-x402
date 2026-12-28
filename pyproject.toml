@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "base-rugcheck"
-version = "0.1.0"
-description = "Base rug-check / pre-trade safety x402 API client + MCP server (USDC on Base, pay per call)"
+version = "0.2.0"
+description = "Base token rug/honeypot screening MCP server: local verdict engine (GoPlus + DexScreener) + optional hosted x402 premium API client"
 readme = "README.md"
 authors = [{name = "Cam Williams", email = "x.cameron.x@gmail.com"}]
 requires-python = ">=3.9"

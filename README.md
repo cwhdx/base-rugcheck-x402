@@ -4,10 +4,18 @@
 [![Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402/badges/score.svg)](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
 [Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
 
-Pay-per-call data screens for AI agents, settled in USDC on Base via
-[x402](https://www.x402.org). No API key, no signup: call a paid route,
-get an HTTP 402 challenge, pay the exact amount, retry with
-`PAYMENT-SIGNATURE`.
+**The screening server implementation lives in this repo**
+(`src/base_rugcheck/screening.py`): the MCP tools compute ALLOW / CAUTION /
+BLOCK verdicts, 0–100 risk scores, holder concentration, liquidity and
+pre-trade gates **locally in the server process**, querying the public
+GoPlus token-security API (Base, chain 8453) and DexScreener pairs API
+directly and scoring here. Local tools are free, standalone, and need no
+API key, wallet, or hosted service.
+
+Separately, an optional hosted premium API offers deeper paid tiers
+(deep-audit, pre-trade bundle with exit-route quotes, Seattle digest)
+settled in USDC on Base via [x402](https://www.x402.org) — pay-per-call,
+no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 
 **Base URL:** `https://marvelous-turbo-tabs.replit.app`
 **Discovery:** [`/bundles`](https://marvelous-turbo-tabs.replit.app/bundles) ·
@@ -70,12 +78,19 @@ curl -i -X POST https://marvelous-turbo-tabs.replit.app/v1/base/token-verdict \
 #   -H 'PAYMENT-SIGNATURE: <signed x402 payload>'
 ```
 
-Python (this repo, stdlib only):
+Python (this repo, stdlib only) — local screening, no payment:
+
+```python
+from base_rugcheck import local_rug_verdict, local_pretrade_check
+print(local_rug_verdict("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"))  # USDC on Base
+print(local_pretrade_check("0x…", trade_usd=1000))
+```
+
+Optional hosted premium client:
 
 ```python
 from base_rugcheck import Client, PaymentRequired
 c = Client()  # or Client(payment_header=my_x402_signer)
-print(c.pretrade_sample())            # free
 try:
     print(c.rug_verdict("0x…"))       # $0.01 via x402
 except PaymentRequired as e:
@@ -92,13 +107,26 @@ const r = await fetch("https://marvelous-turbo-tabs.replit.app/v1/base/token-ver
 if (r.status === 402) { /* parse PAYMENT-REQUIRED, pay USDC on Base, retry with PAYMENT-SIGNATURE */ }
 ```
 
-## MCP server
+## MCP server (implementation in this repo)
 
-Stdio MCP wrapper (tools: `rug_verdict`, `pretrade_bundle`,
-`liquidity_drain_watch`, `form4_sample`, `seattle_weekend`, `volleyball`,
-`gift_manifest`). It runs locally and calls the HTTP API — no keys enter
-the process; paid tools return the exact 402 challenge for your wallet to
-pay, then retry with `X402_PAYMENT_SIGNATURE` set.
+Stdio MCP server. The core tools are implemented locally in
+`src/base_rugcheck/screening.py` and run standalone:
+
+- `rug_verdict` — local verdict/risk score/reasons, honeypot + tax +
+  mint/blacklist/pause/proxy flags (GoPlus), holder concentration
+  (top-1/5/10, largest unlabeled), liquidity + pairs (DexScreener).
+  Missing data fails closed.
+- `pretrade_bundle` — local verdict + hard gates (liquidity ≥ $20k,
+  liquidity/mcap ≥ 3%, not honeypot, sell tax ≤ 10%, largest unlabeled
+  holder ≤ 25%) + constant-product exit-impact estimate.
+- `liquidity_drain_watch` — local DexScreener liquidity vs your baseline
+  (ok / watch ≥10% drop / draining ≥30% drop).
+
+Each accepts `mode="paid"` to use the optional hosted x402 premium API
+instead (exact 402 challenge returned for your wallet; retry with
+`X402_PAYMENT_SIGNATURE`). Also included: `form4_sample`,
+`seattle_weekend`, `volleyball`, `gift_manifest` (hosted-data tools).
+No keys enter the process. Mock tests: `tests/test_screening.py`.
 
 ```bash
 pip install .            # or: uvx --from . base-rugcheck-mcp
@@ -124,8 +152,10 @@ zero — no user or accuracy claims are made.
 
 ## License
 
-MIT — see `LICENSE`. The hosted API is a separate service; this repo is
-the client + MCP wrapper + docs.
+MIT — see `LICENSE`. This repo contains the MCP server implementation
+(local screening engine in `src/base_rugcheck/screening.py`), a Python
+client for the optional hosted premium API, and docs. The hosted API is a
+separate optional service; the local tools work without it.
 
 ## Contact
 

@@ -160,3 +160,12 @@ separate optional service; the local tools work without it.
 ## Contact
 
 x.cameron.x@gmail.com
+
+
+## Tools we use
+
+Built on Base. New to Coinbase Wallet? A new wallet created through
+[this referral link](https://wallet.coinbase.com/invite/thecam/417S02XX)
+gets 10% off eligible native in-app swap fees. Referral disclosure: Cam
+(repo owner) earns a share of the net swap fees Coinbase collects from
+referred wallets. Coinbase does not endorse this project.

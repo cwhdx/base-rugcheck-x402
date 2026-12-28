@@ -62,7 +62,7 @@ def handle(m):
     mid, method = m.get("id"), m.get("method", "")
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": mid, "result": {"protocolVersion": m.get("params", {}).get("protocolVersion", "2025-03-26"),
-                "capabilities": {"tools": {}}, "serverInfo": {"name": "base-rugcheck", "version": "0.2.0"}}}
+                "capabilities": {"tools": {}}, "serverInfo": {"name": "base-rugcheck", "version": "0.2.1"}}}
     if method == "ping": return {"jsonrpc": "2.0", "id": mid, "result": {}}
     if method == "tools/list": return {"jsonrpc": "2.0", "id": mid, "result": {"tools": TOOLS}}
     if method == "tools/call":

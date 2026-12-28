@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "base-rugcheck"
-version = "0.2.0"
+version = "0.2.1"
 description = "Base token rug/honeypot screening MCP server: local verdict engine (GoPlus + DexScreener) + optional hosted x402 premium API client"
 readme = "README.md"
 authors = [{name = "Cam Williams", email = "x.cameron.x@gmail.com"}]

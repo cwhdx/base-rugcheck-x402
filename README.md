@@ -1,4 +1,4 @@
-<!-- mcp-name: io.github.cwhdx/base-rugcheck -->
+mcp-name: io.github.cwhdx/base-rugcheck
 # Base Rug-Check + Seattle — x402 API & MCP server
 
 [![Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402/badges/score.svg)](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)

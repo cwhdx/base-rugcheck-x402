@@ -25,7 +25,7 @@ DISCLAIMER = ("Automated data screen computed locally from GoPlus + DexScreener 
 
 
 def _fetch_json(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "base-rugcheck/0.2.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "base-rugcheck/0.2.1"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read() or b"{}")
 

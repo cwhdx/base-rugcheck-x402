@@ -17,6 +17,8 @@ Separately, an optional hosted premium API offers deeper paid tiers
 settled in USDC on Base via [x402](https://www.x402.org) — pay-per-call,
 no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 
+**Homepage:** https://marvelous-turbo-tabs.replit.app/ · **Logo:** https://marvelous-turbo-tabs.replit.app/logo.png · **Support:** https://github.com/cwhdx/base-rugcheck-x402/issues
+
 **Base URL:** `https://marvelous-turbo-tabs.replit.app`
 **Discovery:** [`/bundles`](https://marvelous-turbo-tabs.replit.app/bundles) ·
 [`/.well-known/x402`](https://marvelous-turbo-tabs.replit.app/.well-known/x402) ·
@@ -47,8 +49,10 @@ no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 | `POST /v1/base/pretrade-bundle` | $0.04 | Verdict + exit estimate + concentration + hard gates |
 | `POST /v1/base/liquidity-drain-watch` | $0.01 | Drain check vs your baseline |
 | `POST /v1/seattle/weekend/full` | $0.01 | Full Seattle weekend digest |
-| `POST /v1/seattle/bundle` | $0.02 | Full digest + volleyball |
-| `POST /v1/seattle/volleyball` | $0.01 in-season / $0.003 off-season | Official schedules, season labeled |
+| `POST /v1/seattle/bundle` | $0.06 | All paid Seattle routes in one call (vs $0.09 separately) |
+| `POST /v1/seattle/volleyball` | $0.01 | Official schedules, season labeled |
+| `POST /v1/seattle/concerts` · `/arts` · `/sports` · `/comedy` · `/community` | $0.01 each | Curated Seattle category feeds |
+| `POST /v1/seattle/this-weekend` | $0.02 | Saturday-through-Monday events by neighborhood |
 
 Free: `GET /v1/base/token-verdict/sample`,
 `GET /v1/base/pretrade-bundle/sample`, `GET /v1/form4/megacap-sample`,

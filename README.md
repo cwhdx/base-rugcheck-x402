@@ -4,6 +4,8 @@ mcp-name: io.github.cwhdx/base-rugcheck
 [![Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402/badges/score.svg)](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
 [Glama MCP server](https://glama.ai/mcp/servers/cwhdx/base-rugcheck-x402)
 
+[![Base Rug-Check (x402) MCP server](https://mcprush.com/badge/base-rug-check-x402-mcp/card.svg)](https://mcprush.com/to/base-rug-check-x402-mcp?ref=badge)
+
 **The screening server implementation lives in this repo**
 (`src/base_rugcheck/screening.py`): the MCP tools compute ALLOW / CAUTION /
 BLOCK verdicts, 0–100 risk scores, holder concentration, liquidity and

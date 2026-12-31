@@ -14,8 +14,10 @@ API key, wallet, or hosted service.
 
 Separately, an optional hosted premium API offers deeper paid tiers
 (deep-audit, pre-trade bundle with exit-route quotes, Seattle digest)
-settled in USDC on Base via [x402](https://www.x402.org) — pay-per-call,
-no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
+and $0.10/call calculator tools (portfolio Greek stress checker, trade
+journal expectancy analyzer, trade-review statistics) settled in USDC
+on Base via [x402](https://www.x402.org) — pay-per-call, no signup.
+The local MCP tools do not depend on it; `mode="paid"` opts in.
 
 **Homepage:** https://marvelous-turbo-tabs.replit.app/ · **Logo:** https://marvelous-turbo-tabs.replit.app/logo.png · **Support:** https://github.com/cwhdx/base-rugcheck-x402/issues
 
@@ -38,6 +40,11 @@ no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 - **Seattle agents/humans** — West Seattle/Alki weekend digest (free
   edition), full metro edition, and women's volleyball official schedules.
 - **Form 4 sample (free)** — megacap insider buys/sells from SEC filings.
+- **Calculator tools ($0.10/call)** — submit your own positions/trades:
+  Greek stress scenarios (Black-Scholes repricing under spot/vol shocks),
+  journal expectancy/profit-factor/drawdown statistics, and trade-review
+  exit-efficiency/R-multiple statistics. User-supplied inputs only, no
+  market data feed; submitted data is processed in-request and not stored.
 
 ## Pricing (USDC on Base, x402 exact)
 
@@ -53,6 +60,23 @@ no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 | `POST /v1/seattle/volleyball` | $0.01 | Official schedules, season labeled |
 | `POST /v1/seattle/concerts` · `/arts` · `/sports` · `/comedy` · `/community` | $0.01 each | Curated Seattle category feeds |
 | `POST /v1/seattle/this-weekend` | $0.02 | Saturday-through-Monday events by neighborhood |
+| `POST /v1/tools/greek-stress` | $0.10 | Portfolio Greek stress calculator on your submitted positions (user-supplied spot/iv; spot −20…+20% and vol ±10pt shocks, net Greeks, concentration) |
+| `POST /v1/tools/journal-expectancy` | $0.10 | Trade journal analyzer on your submitted closed trades (win rate, expectancy, profit factor, max drawdown, streaks, setup/regime breakdowns) |
+| `POST /v1/tools/trade-review` | $0.10 | Trade-review statistics on your submitted trades (exit efficiency vs MFE, MAE vs planned risk, R-multiple distribution, holding time) |
+
+Calculator tools are descriptive arithmetic on user-supplied inputs only:
+no market data feed, no investment advice or signals, and submitted
+positions/trades are processed in-request and not stored or logged
+(aggregate call counts only). Worked example request/response pairs are
+in each route's 402 challenge and the OpenAPI schema; malformed input
+returns HTTP 400 with the offending field name and no charge. Example:
+
+```bash
+curl -i -X POST https://marvelous-turbo-tabs.replit.app/v1/tools/journal-expectancy \
+  -H 'Content-Type: application/json' \
+  -d '{"trades":[{"pnl":120,"fees":2,"setup":"breakout"},{"pnl":-60,"fees":2,"setup":"breakout"}]}'
+# -> 402 challenge ($0.10); pay and retry with PAYMENT-SIGNATURE for the statistics
+```
 
 Free: `GET /v1/base/token-verdict/sample`,
 `GET /v1/base/pretrade-bundle/sample`, `GET /v1/form4/megacap-sample`,
@@ -65,6 +89,7 @@ Voluntary gifts at `/gift` (tiers $0.10–$100, repeatable, no upper limit)
 earn a badge, public-ledger entry, and **50 thank-you credits per $1**
 to the payer address. Credits redeem: token-verdict 1, pretrade-bundle 4,
 liquidity-drain-watch 1 (EIP-191 signed redemption; see client source).
+Calculator tools are x402 per-call only; credits do not redeem on them.
 Balance: `GET /gift/credits?address=0x…`. A gift is a gift — no return,
 goods, or financial benefit is promised.
 
@@ -147,7 +172,10 @@ and `base_rugcheck.crewai_tools` (optional deps, imported lazily).
 ## Honest disclaimers
 
 This is an automated **data screen, not financial advice**, and **no
-verdict is a guarantee of safety**. Checks can miss risks (new exploits,
+verdict is a guarantee of safety**. Calculator tools are arithmetic on
+user-supplied inputs only — no market data, no investment advice or
+signals; results depend entirely on input accuracy, and Black-Scholes
+model values are not market prices. Checks can miss risks (new exploits,
 off-chain manipulation, thin liquidity that vanishes after you buy).
 Exit figures are estimates, not simulations. Form 4 data is impersonal
 SEC filing data about buys/sells only — no recommendations. Verify

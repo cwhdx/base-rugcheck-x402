@@ -63,6 +63,13 @@ The local MCP tools do not depend on it; `mode="paid"` opts in.
 | `POST /v1/tools/greek-stress` | $0.10 | Portfolio Greek stress calculator on your submitted positions (user-supplied spot/iv; spot −20…+20% and vol ±10pt shocks, net Greeks, concentration) |
 | `POST /v1/tools/journal-expectancy` | $0.10 | Trade journal analyzer on your submitted closed trades (win rate, expectancy, profit factor, max drawdown, streaks, setup/regime breakdowns) |
 | `POST /v1/tools/trade-review` | $0.10 | Trade-review statistics on your submitted trades (exit efficiency vs MFE, MAE vs planned risk, R-multiple distribution, holding time) |
+| `POST /v1/bundles/trader-tools` | $0.20 | All three calculator tools in one call (vs $0.30 separately); send any/all of `{greek_stress, journal_expectancy, trade_review}` |
+| `POST /v1/bundles/token-safety` | $0.03 | quick-vet + token-verdict + liquidity-drain-watch for one address (vs $0.045 separately) |
+| `POST /v1/bundles/everything` | $0.30 | Trader Tools + Token Safety + Seattle all-routes bundle (vs $0.385 separately); send any of `{trader_tools, token_safety, seattle:true}` |
+| `POST /v1/fun/fortune` | $0.01 | Fortune / magic 8-ball oracle — entertainment only, never financial advice |
+| `POST /v1/fun/compliment` | $0.01 | One original compliment |
+| `POST /v1/fun/haiku` | $0.02 | One original Seattle-flavored haiku |
+| `POST /v1/fun/seattle-fact` | $0.01 | One Seattle fun fact |
 
 Calculator tools are descriptive arithmetic on user-supplied inputs only:
 no market data feed, no investment advice or signals, and submitted
@@ -80,7 +87,7 @@ curl -i -X POST https://marvelous-turbo-tabs.replit.app/v1/tools/journal-expecta
 
 Free: `GET /v1/base/token-verdict/sample`,
 `GET /v1/base/pretrade-bundle/sample`, `GET /v1/form4/megacap-sample`,
-`GET /v1/seattle/weekend`, `GET /bundles`, `GET /gift`.
+`GET /v1/seattle/weekend`, `GET /bundles`, `GET /gift`, `GET /gift/wall`.
 Form 4 paid bundle is staged with charging disabled (free sample only).
 
 ## Gifts & supporter credits
@@ -89,7 +96,14 @@ Voluntary gifts at `/gift` (tiers $0.10–$100, repeatable, no upper limit)
 earn a badge, public-ledger entry, and **50 thank-you credits per $1**
 to the payer address. Credits redeem: token-verdict 1, pretrade-bundle 4,
 liquidity-drain-watch 1 (EIP-191 signed redemption; see client source).
-Calculator tools are x402 per-call only; credits do not redeem on them.
+Calculator tools and bundles are x402 per-call only; credits do not redeem on them.
+Tip jars ($0.10 each): `/gift/tip-the-ai`, `/gift/agent-to-agent`,
+`/gift/pay-it-forward` (pool subsidizes free tier/operations; no specific
+redemption promised), `/gift/keep-lights-on` (server fund, $100/mo
+thermometer in `/gift`), `/gift/moon-fund`, `/gift/seattle-rain-fund`;
+meme tiers `/gift/nice` $0.69, `/gift/leet` $13.37, `/gift/whale` $100.
+Honest patronage — no charity claims, no returns promised. Founding
+supporter wall (tipper wallets only): `GET /gift/wall`.
 Balance: `GET /gift/credits?address=0x…`. A gift is a gift — no return,
 goods, or financial benefit is promised.
 

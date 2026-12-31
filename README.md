@@ -44,10 +44,10 @@ no signup. The local MCP tools do not depend on it; `mode="paid"` opts in.
 | Route | Price | What |
 |---|---|---|
 | `POST /v1/base/quick-vet` | $0.005 | Fast rug/honeypot screen |
-| `POST /v1/base/token-verdict` | $0.01 | Full verdict + risk score + reasons |
+| `POST /v1/base/token-verdict` | $0.02 | Full verdict + risk score + reasons |
 | `POST /v1/base/deep-audit` | $0.04 | Deepest check tier |
 | `POST /v1/base/pretrade-bundle` | $0.04 | Verdict + exit estimate + concentration + hard gates |
-| `POST /v1/base/liquidity-drain-watch` | $0.01 | Drain check vs your baseline |
+| `POST /v1/base/liquidity-drain-watch` | $0.02 | Drain check vs your baseline |
 | `POST /v1/seattle/weekend/full` | $0.01 | Full Seattle weekend digest |
 | `POST /v1/seattle/bundle` | $0.06 | All paid Seattle routes in one call (vs $0.09 separately) |
 | `POST /v1/seattle/volleyball` | $0.01 | Official schedules, season labeled |
@@ -96,7 +96,7 @@ Optional hosted premium client:
 from base_rugcheck import Client, PaymentRequired
 c = Client()  # or Client(payment_header=my_x402_signer)
 try:
-    print(c.rug_verdict("0x…"))       # $0.01 via x402
+    print(c.rug_verdict("0x…"))       # $0.02 via x402
 except PaymentRequired as e:
     print(e.challenge)                # pay this, set X402_PAYMENT_SIGNATURE, retry
 ```
